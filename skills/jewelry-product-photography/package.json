@@ -1,0 +1,13 @@
+{
+  "name": "jewelry-product-photography-tools",
+  "private": true,
+  "type": "module",
+  "description": "Renders the listing graphic templates (font chart, birthstone chart, how-to-order) to 3000x3000 PNGs.",
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0"
+  }
+}
