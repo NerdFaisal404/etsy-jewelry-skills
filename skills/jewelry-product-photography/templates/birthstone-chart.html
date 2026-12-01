@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Birthstone chart</title>
+<!-- Edit CONFIG, then: node scripts/render.mjs templates/birthstone-chart.html out/birthstone-chart.png -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece1; --paper-2:#ece2d3; --ink:#3b3127; --muted:#8b7b68; --accent:#b08d57; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1500px; height: 1500px; }
+  body {
+    background: radial-gradient(circle at 20% 15%, rgba(255,255,255,.55), transparent 45%), linear-gradient(160deg, var(--paper), var(--paper-2));
+    color: var(--ink); font-family: "Montserrat", sans-serif; padding: 90px 100px 70px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .brand { letter-spacing: .42em; font-size: 24px; text-transform: uppercase; font-weight: 500; }
+  .title { font-family: "Cormorant Garamond", serif; font-size: 66px; margin-top: 12px; }
+  .rule { width: 120px; height: 2px; background: var(--accent); margin: 24px 0 46px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 40px; width: 100%; flex: 1; }
+  .cell { text-align: center; padding: 20px 0; border-radius: 18px; background: rgba(255,255,255,.28); }
+  .gem { width: 120px; height: 120px; margin: 4px auto 18px; border-radius: 50%; position: relative;
+         box-shadow: inset -14px -18px 28px rgba(0,0,0,.25), inset 12px 14px 22px rgba(255,255,255,.45), 0 8px 18px rgba(0,0,0,.08); }
+  .gem.heart { border-radius: 0; background: none; box-shadow: none; }
+  .mon { font-size: 20px; letter-spacing: .3em; color: var(--muted); }
+  .name { font-family: "Cormorant Garamond", serif; font-size: 36px; margin-top: 4px; }
+  .foot { font-size: 18px; letter-spacing: .15em; color: var(--muted); margin-top: 26px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="brand" id="brand"></div>
+  <div class="title">Birthstone Chart</div>
+  <div class="rule"></div>
+  <div class="grid" id="grid"></div>
+  <div class="foot" id="foot"></div>
+<script>
+  const CONFIG = {
+    brand: "Your Brand",
+    footer: "Stones are birthstone-colour crystals · colours may vary slightly",
+    stones: [
+      ["JAN", "Garnet", "#7b1626"], ["FEB", "Amethyst", "#7a4fa3"], ["MAR", "Aquamarine", "#8fd0e6"],
+      ["APR", "Crystal", "#eef3f6"], ["MAY", "Emerald", "#1f8a4c"], ["JUN", "Alexandrite", "#a58ad6"],
+      ["JUL", "Ruby", "#c4153f"], ["AUG", "Peridot", "#9cc23a"], ["SEP", "Sapphire", "#1f3f9e"],
+      ["OCT", "Rose Tourmaline", "#ee8fb5"], ["NOV", "Topaz", "#f2b43a"], ["DEC", "Blue Zircon", "#4db5d6"]
+    ]
+  };
+  document.getElementById("brand").textContent = CONFIG.brand;
+  document.getElementById("foot").textContent = CONFIG.footer;
+  const grid = document.getElementById("grid");
+  CONFIG.stones.forEach(([m, n, c]) => {
+    const el = document.createElement("div");
+    el.className = "cell";
+    el.innerHTML = `<div class="gem" style="background:radial-gradient(circle at 35% 30%, #ffffffcc 0 8%, ${c} 40%, ${c} 100%)"></div><div class="mon"></div><div class="name"></div>`;
+    el.querySelector(".mon").textContent = m;
+    el.querySelector(".name").textContent = n;
+    grid.appendChild(el);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How to order</title>
+<!-- Edit CONFIG, then: node scripts/render.mjs templates/how-to-order.html out/how-to-order.png -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f3ece1; --paper-2:#ece2d3; --ink:#3b3127; --muted:#8b7b68; --accent:#b08d57; --gold:#d9b46a; --silver:#cfd2d6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1500px; height: 1500px; }
+  body {
+    background: radial-gradient(circle at 20% 15%, rgba(255,255,255,.55), transparent 45%), linear-gradient(160deg, var(--paper), var(--paper-2));
+    color: var(--ink); font-family: "Montserrat", sans-serif;
+    padding: 100px 110px; display: flex; flex-direction: column;
+  }
+  h1 { font-family: "Cormorant Garamond", serif; font-weight: 400; font-style: italic; font-size: 96px; text-align: center; }
+  .brand { text-align: center; letter-spacing: .4em; font-size: 22px; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+  .steps { margin-top: 70px; display: flex; flex-direction: column; gap: 46px; flex: 1; }
+  .step { display: grid; grid-template-columns: 110px 1fr 180px; align-items: center; gap: 40px; border-top: 1px solid rgba(59,49,39,.18); padding-top: 40px; }
+  .num { font-family: "Cormorant Garamond", serif; font-size: 90px; color: var(--accent); line-height: 1; }
+  .head { font-family: "Cormorant Garamond", serif; font-size: 52px; }
+  .text { font-size: 26px; line-height: 1.45; color: var(--muted); margin-top: 8px; }
+  .icon { display: flex; gap: 16px; justify-content: flex-end; align-items: center; }
+  .dot { width: 64px; height: 64px; border-radius: 50%; box-shadow: inset -6px -8px 14px rgba(0,0,0,.12); }
+  .icon svg { width: 120px; height: 120px; stroke: var(--ink); stroke-width: 2.2; fill: none; }
+  .foot { text-align: center; font-size: 22px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 40px; }
+</style>
+</head>
+<body>
+  <h1>How to Order</h1>
+  <div class="brand" id="brand"></div>
+  <div class="steps" id="steps"></div>
+  <div class="foot" id="foot"></div>
+<script>
+  const CONFIG = {
+    brand: "Your Brand",
+    footer: "Questions? Message us before ordering",
+    steps: [
+      { head: "Choose your finish", text: "18K gold or sterling silver.", icon: "finish" },
+      { head: "Choose your size", text: "Necklace length or ring size from the dropdown.", icon: "chain" },
+      { head: "Add your names", text: "Type each name and a font number in the personalization box.", icon: "pen" },
+      { head: "We make it for you", text: "Made to order and gift-boxed, ready to give.", icon: "box" }
+    ]
+  };
+  const ICONS = {
+    finish: '<div class="dot" style="background:var(--gold)"></div><div class="dot" style="background:var(--silver)"></div>',
+    chain: '<svg viewBox="0 0 100 100"><path d="M20 15 C 10 60, 40 85, 50 85 C 60 85, 90 60, 80 15"/><circle cx="50" cy="88" r="5"/></svg>',
+    pen: '<svg viewBox="0 0 100 100"><path d="M20 80 L30 55 L70 15 L85 30 L45 70 Z"/><path d="M20 80 L45 70"/><path d="M15 92 C 35 85, 55 95, 85 88"/></svg>',
+    box: '<svg viewBox="0 0 100 100"><rect x="18" y="38" width="64" height="46" rx="3"/><rect x="12" y="26" width="76" height="14" rx="3"/><path d="M50 26 V84"/><path d="M50 26 C 40 10, 25 14, 32 24 M50 26 C 60 10, 75 14, 68 24"/></svg>'
+  };
+  document.getElementById("brand").textContent = CONFIG.brand;
+  document.getElementById("foot").textContent = CONFIG.footer;
+  const wrap = document.getElementById("steps");
+  CONFIG.steps.forEach((s, i) => {
+    const el = document.createElement("div");
+    el.className = "step";
+    el.innerHTML = `<div class="num">0${i + 1}</div><div><div class="head"></div><div class="text"></div></div><div class="icon">${ICONS[s.icon] || ""}</div>`;
+    el.querySelector(".head").textContent = s.head;
+    el.querySelector(".text").textContent = s.text;
+    wrap.appendChild(el);
+  });
+</script>
+</body>
+</html>

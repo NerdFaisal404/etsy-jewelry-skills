@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Font chart</title>
+<!-- Edit CONFIG below, then render: node scripts/render.mjs templates/font-chart.html out/font-chart.png -->
+<!-- Fonts below are Google Fonts under the SIL Open Font License (commercial use allowed). Use only fonts your maker can produce. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Sacramento&family=Dancing+Script:wght@500&family=Parisienne&family=Montserrat:wght@400;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3ece1;
+    --paper-2: #ece2d3;
+    --ink: #3b3127;
+    --muted: #8b7b68;
+    --accent: #b08d57; /* brand accent: change to yours */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1500px; height: 1500px; }
+  body {
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,.55), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(0,0,0,.05), transparent 40%),
+      linear-gradient(160deg, var(--paper), var(--paper-2));
+    color: var(--ink);
+    font-family: "Montserrat", sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 90px 90px 70px;
+  }
+  .brand { letter-spacing: .42em; font-size: 26px; font-weight: 500; text-transform: uppercase; }
+  .title { font-family: "Cormorant Garamond", serif; font-size: 64px; margin-top: 14px; letter-spacing: .06em; }
+  .rule { width: 120px; height: 2px; background: var(--accent); margin: 26px 0 50px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 60px; width: 100%; flex: 1; }
+  .font { border-top: 1px solid rgba(59,49,39,.18); padding-top: 22px; }
+  .label { font-size: 20px; letter-spacing: .3em; color: var(--muted); text-transform: uppercase; }
+  .label b { color: var(--ink); font-weight: 500; }
+  .sample { font-size: 128px; line-height: 1.2; margin-top: 10px; white-space: nowrap; overflow: hidden; }
+  .abc { font-size: 40px; color: var(--muted); margin-top: 6px; white-space: nowrap; overflow: hidden; }
+  .foot { font-size: 20px; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; margin-top: 30px; }
+</style>
+</head>
+<body>
+  <div class="brand" id="brand"></div>
+  <div class="title">Font Chart</div>
+  <div class="rule"></div>
+  <div class="grid" id="grid"></div>
+  <div class="foot" id="foot"></div>
+<script>
+  const CONFIG = {
+    brand: "Your Brand",
+    footer: "Type your font number in the personalization box",
+    featured: 3,
+    fonts: [
+      { n: 1, family: "Great Vibes",      sample: "Amelia" },
+      { n: 2, family: "Allura",           sample: "Zara" },
+      { n: 3, family: "Sacramento",       sample: "Maya" },
+      { n: 4, family: "Dancing Script",   sample: "Noah" },
+      { n: 5, family: "Parisienne",       sample: "Lila" },
+      { n: 6, family: "Cormorant Garamond", sample: "RUMI" }
+    ]
+  };
+  document.getElementById("brand").textContent = CONFIG.brand;
+  document.getElementById("foot").textContent = CONFIG.footer;
+  const grid = document.getElementById("grid");
+  CONFIG.fonts.forEach(f => {
+    const el = document.createElement("div");
+    el.className = "font";
+    el.innerHTML = `<div class="label"><b>Font ${f.n}</b>${f.n === CONFIG.featured ? " · pictured" : ""}</div>
+      <div class="sample" style="font-family:'${f.family}'"></div>
+      <div class="abc" style="font-family:'${f.family}'">Aa Bb Cc Dd Ee 123</div>`;
+    el.querySelector(".sample").textContent = f.sample;
+    grid.appendChild(el);
+  });
+</script>
+</body>
+</html>
