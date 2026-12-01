@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Link these skills into Claude Code (~/.claude/skills) and Codex (~/.codex/skills).
-# Symlinks mean `git pull` updates the installed skills automatically.
+# Link these skills into Claude Code (~/.claude/skills) and Codex (~/.agents/skills).
+# Symlinks mean `git pull` updates the installed skills automatically (both tools follow symlinks).
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TARGETS=("$HOME/.claude/skills" "$HOME/.codex/skills")
+TARGETS=("$HOME/.claude/skills" "$HOME/.agents/skills")
 
 for target in "${TARGETS[@]}"; do
   mkdir -p "$target"

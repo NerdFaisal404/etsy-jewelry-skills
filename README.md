@@ -23,7 +23,7 @@ etsy-jewelry-skills/
 │       └── scripts/render.mjs      ← renders templates to 3000×3000 PNG
 ├── AGENTS.md                       ← Codex entry point
 ├── CLAUDE.md                       ← Claude Code entry point
-└── install.sh                      ← links skills into ~/.claude and ~/.codex
+└── install.sh                      ← links skills into ~/.claude/skills and ~/.agents/skills
 ```
 
 ## Setup
@@ -32,8 +32,9 @@ etsy-jewelry-skills/
 2. Fill in your shop facts: `cp shop-profile.template.md shop-profile.md` and edit it.
 3. Install the skills for both tools: `bash install.sh`
    - Claude Code: `~/.claude/skills/<skill-name>/`
-   - Codex: `~/.codex/skills/<skill-name>/`
+   - Codex: `~/.agents/skills/<skill-name>/` (Codex's user skills folder)
    - Or just open this repo in either tool: `CLAUDE.md` / `AGENTS.md` point to the skills.
+   - In Codex, call a skill directly with `$etsy-jewelry-listing` or `$jewelry-product-photography`, or pick it from `/skills`.
 4. Claude app / claude.ai: zip a skill folder (e.g. `skills/etsy-jewelry-listing`) and upload it in your Skills settings.
 5. Graphics (optional): `cd skills/jewelry-product-photography && npm run setup`
 
